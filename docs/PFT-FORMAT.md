@@ -11,7 +11,7 @@ For the same font and size, both write the same header and structure. Only where
 
 ## 1. What draws the font
 
-- **The tag.** xFont adds a font tag to formatted text: `<f:name.pft:RRGGBB:SHADOW>text` (FlappyBird also uses a 4th part, `:1,1`, likely the shadow offset). Only the first `<f:` tag on a line takes effect; a second one later on the same line was ignored.
+- **The tag.** xFont adds a font tag to formatted text: `<f:name.pft:RRGGBB:SHADOW>text` (FlappyBird also uses a 4th part, `:1,1`, likely the shadow offset). Only the first `<f:` tag on a line takes effect; a second one later on the same line was ignored. (That is xFont's limit. FontLoader now draws the tag itself, in `src/text.cpp`, and has no such limit.)
 - **Where fonts are found.** The game finds `name.pft` by file name anywhere it knows about (xFont scans the whole `config` folder at startup). An unknown name prints `Loading font [name.pft] failed.` to the console.
 - **The pages are what is drawn.** A font is the `.pft`, which holds the measurements, plus one or more pages named `name.pft.000.png`, `name.pft.001.png`, and so on. The 8-bit bitmaps inside the `.pft` are all zeros in every known file.
 - **What a page looks like.** Each page is a 256 x 256 RGBA PNG. Its color is white (255, 255, 255) everywhere, and the letter shapes are in the alpha channel. The tag's color tints the white, so smooth edges and any color work.

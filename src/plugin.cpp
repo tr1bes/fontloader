@@ -61,6 +61,8 @@ void __stdcall plugin_init()
 	Tribes_Mananger = *(UINT**)0x00753194; //Can be reliably found here
 }
 
+void Text_Install();
+
 void __stdcall plugin_endframe() {
-	// FontLoader has no per-frame work.
+	Text_Install();       // once, after every plugin has loaded
 }

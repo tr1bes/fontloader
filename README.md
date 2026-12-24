@@ -1,6 +1,6 @@
 # FontLoader
 
-A Tribes 1.40 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting.
+A Tribes 1.40 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting. It also adds the font tag that draws them, with colors, shadows and see-through text, and color tints for images.
 
 ```
 %f = Font::load("arial.ttf", 18);
@@ -11,13 +11,14 @@ The plugin is built as `FontLoader.dll`. A ready-built copy is in [plugins/](plu
 
 ## Requirements
 
-- Tribes 1.40.
-- `xFont.dll` v0.24 in the `plugins` folder. xFont draws the `<f:...>` font tag; this plugin makes the fonts it draws.
+- Tribes 1.40. Nothing else: FontLoader draws its own font tag.
+
+If `xFont.dll` is also in the `plugins` folder, FontLoader leaves the font tag to xFont, because both change the same parts of the game. It says so in the console. Remove xFont to use FontLoader's tag.
 
 ## Install
 
 1. Take `plugins/FontLoader.dll` from this repo, or build it yourself (see [Build](#build)).
-2. Copy it into the Tribes `plugins` folder, next to `xFont.dll`.
+2. Copy it into the Tribes `plugins` folder.
 3. Start the game. The `Font::` functions are now available from the console and from scripts.
 
 ## Functions
@@ -57,25 +58,44 @@ if ( !Font::exists("consolas-16.pft") )
 
 ## Using a font in text
 
-The tag goes at the start of formatted text:
+Put the tag in formatted text, before the words it applies to:
 
 ```
-<f:name.pft:RRGGBB:SHADOW>text
+<f:name.pft:COLOR:SHADOW:dx,dy>text
 ```
 
-- `RRGGBB` is the text color in hex.
-- `SHADOW` is the shadow color.
+Only the font name is needed; leave off the parts you don't want, from the end.
 
-For example, `<f:arial-18.pft:FFCC00:000000>Score` draws gold text with a black shadow.
+| Tag | Draws |
+|---|---|
+| `<f:arial-18.pft>` | the font in white |
+| `<f:arial-18.pft:FFCC00>` | in gold |
+| `<f:arial-18.pft:FFCC00:000000>` | in gold with a black shadow, 1 pixel down and right |
+| `<f:arial-18.pft:FFCC00:000000:3,3>` | the shadow 3 pixels down and right |
+| `<f:arial-18.pft:FFFFFF80>` | half see-through white |
 
-Only the first `<f:` tag on a line takes effect. To mix fonts, put each one on its own line or in its own control.
+- **Colors** are hex: `RRGGBB`, or `RRGGBBAA` where `AA` is how solid it is (`FF` solid, `00` invisible). The shadow color takes `AA` too.
+- **Several fonts on one line** work: `<f:arial-18.pft:FFCC00>Score <f:arial-18.pft:FFFFFF>12`.
+- **The game's own tags** (`<f0>` to `<f9>`, `<jc>`, `<jr>` and the rest) work as before, and mix with this one.
+- **A font that won't load** prints `FontLoader: loading font [name] failed.` in the console, and the text falls back to the control's first font.
+
+## Coloring images
+
+The game's image tag takes a color after the file name, which tints the image:
+
+```
+<B0,0:Modules/MyHud/bar.png:FF2020>
+<B0,0:Modules/MyHud/bar.png:2060FF80>
+```
+
+The second one is half see-through. The image's own colors are multiplied by the tint, so a white or gray image takes the tint best.
 
 ## Font names and files
 
 - **Name:** the file name in lowercase, keeping only letters and digits (at most 24), then `-<size>`. For example, `Open Sans.ttf` at 30 becomes `opensans-30.pft`.
 - **Files written:** each font is written to `config\fonts\` as a `.pft` file plus one or more `.pft.000.png` pages.
 - **Loading the same font again:** if the game already knows the font, `Font::load` does not build it again; it just returns the name.
-- **After a restart:** xFont finds the fonts in `config\fonts` when the game starts, so a font built once is ready on every later start.
+- **After a restart:** the game finds the fonts in `config\fonts` when it starts, so a font built once is ready on every later start.
 - **Rebuilding a font:** the game remembers a font until it closes. Close the game, delete the font's `.pft` and `.png` files, then load it again.
 
 ## Repo layout
@@ -83,7 +103,7 @@ Only the first `<f:` tag on a line takes effect. To mix fonts, put each one on i
 | Folder | What is in it |
 |---|---|
 | `plugins/` | the built plugin, `FontLoader.dll` |
-| `src/` | the plugin source; `font.cpp` is the font code, the rest is the plugin framework |
+| `src/` | the plugin source: `font.cpp` builds fonts, `text.cpp` draws the tags, the rest is the plugin framework |
 | `src/third_party/` | the stb headers it uses |
 | `docs/` | `PFT-FORMAT.md`, the font file format |
 | `tools/` | `ttf2pft.py`, the same font build in Python |
@@ -101,7 +121,8 @@ The plugin comes out as `bin\Release\FontLoader.dll`.
 ## How it works
 
 - **The .pft format:** a `.pft` font holds the letter measurements, and its `.png` pages hold the letter shapes (white, with the shape in the alpha channel, so the tag can color it).
-- **Loading without a restart:** the game builds its list of files once, at startup, and never looks again, so a newly written font file would normally fail to load. The plugin adds each new file to the game's resource list itself, the same way xFont does at startup.
+- **Loading without a restart:** the game builds its list of files once, at startup, and never looks again, so a newly written font file would normally fail to load. The plugin adds each new file to the game's resource list itself.
+- **The tag:** the game's formatted text only knows `<f0>` to `<f9>`. FontLoader hooks the text code in a few places: where it reads the `<f` tag, where it turns a font number back into a font (for drawing and for lining up), and where it draws text and images, to pass the color and draw the shadow. Each font, color and shadow mix gets its own font number from 10 up, so the game keeps track of it like one of its own. The addresses are listed at the top of `src/text.cpp`.
 
 [docs/PFT-FORMAT.md](docs/PFT-FORMAT.md) has the full file layout, the rules for laying out letters, and the engine addresses for registering a new file.
 
@@ -114,4 +135,4 @@ python tools/ttf2pft.py font.ttf 18 outdir myfont
 ## Credits
 
 - [stb_truetype.h and stb_image_write.h](https://github.com/nothings/stb) by Sean Barrett (public domain) read the font and write the PNG pages.
-- xFont, which draws the font tag, is a separate plugin and is not part of this repo.
+- The `<f:file:color:shadow>` tag and the image color follow the syntax of xFont, an earlier plugin, so scripts written for it keep working. FontLoader's code is its own.

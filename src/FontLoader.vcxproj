@@ -92,6 +92,7 @@
     </ClCompile>
     <ClCompile Include="plugin.cpp" />
     <ClCompile Include="font.cpp" />
+    <ClCompile Include="text.cpp" />
     <ClCompile Include="tribes_140.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
