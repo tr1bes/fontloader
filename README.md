@@ -1,5 +1,7 @@
 # FontLoader
 
+> This plugin pays homage to Smokey and xFont. xFont brought custom fonts, colors and shadows to Tribes text first; FontLoader keeps its tag syntax so scripts written for xFont keep working.
+
 A Tribes 1.40 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting. It also adds the font tag that draws them, with colors, shadows and see-through text, and color tints for images.
 
 ```
