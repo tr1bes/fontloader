@@ -1,4 +1,4 @@
-# FontSwap
+# FontLoader
 
 A Tribes 1.40 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting.
 
