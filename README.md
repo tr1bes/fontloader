@@ -2,7 +2,7 @@
 
 > This plugin pays homage to Smokey and xFont. xFont brought custom fonts, colors and shadows to Tribes text first; FontLoader keeps its tag syntax so scripts written for xFont keep working.
 
-A Tribes 1.40 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting. It also adds the font tag that draws them, with colors, shadows and see-through text, and color tints for images.
+A Tribes 1.40 and 1.41 plugin that loads TrueType fonts while the game runs. Point it at any `.ttf`, `.otf` or `.ttc` file and a size. It builds a font the game can draw, and you can use it in HUD text right away, without restarting. It also adds the font tag that draws them, with colors, shadows and see-through text, and color tints for images.
 
 ```
 %f = Font::load("arial.ttf", 18);
@@ -13,7 +13,7 @@ The plugin is built as `FontLoader.dll`. A ready-built copy is in [plugins/](plu
 
 ## Requirements
 
-- Tribes 1.40. Nothing else: FontLoader draws its own font tag.
+- Tribes 1.40 or 1.41. Nothing else: FontLoader draws its own font tag.
 
 If `xFont.dll` is also in the `plugins` folder, FontLoader leaves the font tag to xFont, because both change the same parts of the game. It says so in the console. Remove xFont to use FontLoader's tag.
 
