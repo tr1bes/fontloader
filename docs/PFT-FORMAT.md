@@ -4,7 +4,7 @@ How a TrueType font becomes a font Tribes can draw, and how a new font file is m
 
 Two programs write this format:
 
-- `font.cpp`, through `Font::load(file, size)` in the plugin. It uses stb_truetype.
+- `src/font.cpp`, through `Font::load(file, size)` in the plugin. It uses stb_truetype.
 - `tools/ttf2pft.py font.ttf size outdir name`, a Python version that needs Pillow. Its files work only if they are in the game's config folder before the game starts.
 
 For the same font and size, both write the same header and structure. Only where each letter sits on the page differs, because the two libraries round slightly differently.

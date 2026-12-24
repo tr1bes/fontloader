@@ -1,5 +1,5 @@
 # ttf2pft.py - TTF -> Tribes 1.40 / xFont .pft + .pft.NNN.png pages (the Python version of
-# FontLoader's Font::load; the format is in ../PFT-FORMAT.md).
+# FontLoader's Font::load; the format is in ../docs/PFT-FORMAT.md).
 # usage: python ttf2pft.py font.ttf size outdir name      (needs Pillow)
 # Copy the files into the game's config folder before the game starts (xFont scans at startup).
 import struct, sys, os

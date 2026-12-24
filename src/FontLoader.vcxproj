@@ -45,6 +45,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
@@ -79,8 +80,8 @@
     <ClInclude Include="list.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="plugin.h" />
-    <ClInclude Include="stb_image_write.h" />
-    <ClInclude Include="stb_truetype.h" />
+    <ClInclude Include="third_party\stb_image_write.h" />
+    <ClInclude Include="third_party\stb_truetype.h" />
     <ClInclude Include="tribes_140.h" />
   </ItemGroup>
   <ItemGroup>
