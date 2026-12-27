@@ -138,3 +138,10 @@ python tools/ttf2pft.py font.ttf 18 outdir myfont
 
 - [stb_truetype.h and stb_image_write.h](https://github.com/nothings/stb) by Sean Barrett (public domain) read the font and write the PNG pages.
 - The `<f:file:color:shadow>` tag and the image color follow the syntax of xFont, an earlier plugin, so scripts written for it keep working. FontLoader's code is its own.
+
+## License
+
+FontLoader is under the [MIT License](LICENSE), except for code by others:
+
+- `src/delayed.cpp`, `src/delayed.h` and `src/list.h` are based on Andrew's mem.dll code and are not covered by it.
+- The stb headers in `src/third_party/` are public domain or MIT, as stated in each file.
